@@ -48,7 +48,7 @@ export default function Navbar() {
           <img
             src={logoDod}
             alt="Olyndira Dora"
-            className="h-12 w-auto select-none transition-transform duration-300 group-hover:scale-105"
+            className="h-10 w-auto select-none transition-transform duration-300 group-hover:scale-105"
           />
         </a>
 

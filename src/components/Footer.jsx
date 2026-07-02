@@ -15,7 +15,7 @@ export default function Footer() {
           <img
             src={logoDod}
             alt="Olyndira Dora"
-            className="h-12 w-auto select-none"
+            className="h-10 w-auto select-none"
           />
           <span
             style={{
@@ -30,11 +30,11 @@ export default function Footer() {
         </div>
         <p
           style={{
-            fontFamily: 'Inter, sans-serif',
-            fontWeight: '300',
-            fontSize: '15px',
-            color: '#64748B',
-          }}
+              fontFamily: 'Inter, sans-serif',
+              fontWeight: '300',
+              fontSize: '15px',
+              color: '#94A3B8',
+            }}
           className="tracking-wider"
         >
           © {year} — {t('footer.copyright', { name: 'Olyndira DJenne D.' })}
