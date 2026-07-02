@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next';
+import logoDod from '../assets/logo-dod.png';
 
 export default function Footer() {
   const { t } = useTranslation();
@@ -11,13 +12,11 @@ export default function Footer() {
     >
       <div className="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <span
-            style={{ fontFamily: 'Playfair Display, serif', color: '#94A3B8', fontStyle: 'italic', fontWeight: '600', fontSize: '22px' }}
-            className="leading-none select-none"
-          >
-            Olyndira{' '}
-            <span style={{ color: '#3B82F6' }}>D.</span>
-          </span>
+          <img
+            src={logoDod}
+            alt="Olyndira Dora"
+            className="h-12 w-auto select-none"
+          />
           <span
             style={{
               fontFamily: 'Inter, sans-serif',

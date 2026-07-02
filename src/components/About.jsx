@@ -117,6 +117,20 @@ export default function About() {
                 {t('about.paragraph2')}
               </p>
             </FadeUp>
+
+            <FadeUp delay={0.5}>
+              <p
+                style={{
+                  fontFamily: 'Inter, sans-serif',
+                  fontWeight: '400',
+                  fontSize: '17px',
+                  color: 'var(--text-body)',
+                  lineHeight: '1.75',
+                }}
+              >
+                {t('about.paragraph3')}
+              </p>
+            </FadeUp>
           </div>
 
         </div>

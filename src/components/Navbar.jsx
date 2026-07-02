@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { FiSun, FiMoon } from 'react-icons/fi';
 import { useTheme } from '../ThemeContext';
+import logoDod from '../assets/logo-dod.png';
 
 const navLinks = [
   { key: 'about',    href: '#about' },
@@ -44,13 +45,11 @@ export default function Navbar() {
       <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
         {/* Logo */}
         <a href="#home" className="flex items-center gap-2 group">
-          <span
-            style={{ fontFamily: 'Playfair Display, serif', color: 'var(--text-heading)', fontStyle: 'italic', fontWeight: '600', fontSize: '22px' }}
-            className="leading-none select-none"
-          >
-            Olyndira{' '}
-            <span style={{ color: '#3B82F6' }}>D.</span>
-          </span>
+          <img
+            src={logoDod}
+            alt="Olyndira Dora"
+            className="h-12 w-auto select-none transition-transform duration-300 group-hover:scale-105"
+          />
         </a>
 
         {/* Desktop Links */}
