@@ -1,118 +1,221 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700;800&family=Montserrat:wght@500;600;700&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Mangal&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Inter:wght@300;400;500;600;700&display=swap');
 
 @import "tailwindcss";
 
 /* ══════════════════════════════════════════
-   MODE CLAIR (défaut)
+   MODE CLAIR (blush crème) — variante claire
+   Palette : espresso · blush · rose vif
 ══════════════════════════════════════════ */
 :root {
-  --blue: #3B82F6;
-  --blue-dark: #1D4ED8;
+  /* Accent rose vif */
+  --accent:    #D81B60;   /* rose vif très visible sur crème */
+  --accent-2:  #AD1457;
+  --gold:      #E63B82;   /* rose moyen */
+  --gold-1:    #FF8FB8;   /* dégradé rose clair */
+  --gold-2:    #D81B60;   /* dégradé rose foncé */
 
-  /* Sections — alternance blanc / gris très clair */
-  --bg-a:      #ffffff;   /* Hero, Skills, FAQ */
-  --bg-b:      #F1F5F9;   /* About, Projects, Contact */
-  --bg-footer: #1E293B;   /* Footer : toujours sombre comme accent */
+  /* Sections */
+  --bg-a:      #F7E7E4;   /* blush crème (Skills, FAQ) */
+  --bg-b:      #FCF1EE;   /* blush clair (About, Projects, Services) */
+  --bg-dark:   #1C1410;   /* espresso (sections sombres) */
+  --bg-dark-2: #241A13;
+  --bg-footer: #140E0A;
 
   /* Textes */
-  --text-heading: #0F172A;
-  --text-body:    #374151;
-  --text-muted:   #6B7280;
+  --text-heading: #20100A;
+  --text-body:    #46302A;
+  --text-muted:   #735A50;
 
   /* Cartes */
-  --card-bg:     #ffffff;
-  --card-border: #E2E8F0;
-  --card-text:   #374151;
-  --card-muted:  #9CA3AF;
+  --card-bg:     #FFFBF8;
+  --card-border: #EDD4CE;
 
-  /* Cartes d'icônes tech */
-  --skill-card-bg:     #F8FAFC;
-  --skill-card-border: #E2E8F0;
-  --skill-label:       #64748B;
+  /* Cartes d'icônes / compétences */
+  --skill-card-bg:     #FCF1EE;
+  --skill-card-border: #EDD4CE;
+  --skill-label:       #6B534A;
 
   /* Navbar */
-  --navbar-scrolled-bg:   rgba(255, 255, 255, 0.96);
-  --navbar-border:        #E2E8F0;
-  --nav-text:             #374151;
-  --lang-active-bg:       #0F172A;
-  --lang-active-text:     #ffffff;
-  --lang-inactive-bg:     #ffffff;
-  --lang-inactive-text:   #374151;
-  --lang-inactive-border: #E2E8F0;
-  --hamburger-color:      #1F2937;
-  --mobile-menu-bg:       #ffffff;
-  --mobile-menu-border:   #E2E8F0;
-  --mobile-link-text:     #374151;
+  --navbar-scrolled-bg:   rgba(247, 231, 228, 0.9);
+  --navbar-border:        #EAD2CC;
+  --nav-text:             #2A1810;
+  --control-bg:           rgba(40, 16, 24, 0.05);
+  --control-border:       #E6C6C2;
+  --control-active-bg:    #D81B60;
+  --control-active-text:  #FFF5F8;
+  --control-inactive-text:#573E36;
+  --hamburger-color:      #2A1810;
+  --mobile-menu-bg:       #FCF1EE;
+  --mobile-menu-border:   #EAD2CC;
+  --mobile-link-text:     #2A1810;
 
-  /* Formulaire Contact */
-  --input-border:       #CBD5E1;
-  --input-text:         #0F172A;
-  --input-placeholder:  #94A3B8;
-  --input-focus-border: #3B82F6;
+  /* Formulaire */
+  --input-bg:           #FFFBF8;
+  --input-border:       #E6C6C2;
+  --input-text:         #20100A;
+  --input-placeholder:  #A3897F;
+  --input-focus-border: #D81B60;
 
-  /* Séparateur */
-  --divider: #E2E8F0;
+  --divider: #EAD2CC;
+
+  /* Sections toujours sombres (Hero, Stats, Contact, pages détail) */
+  --od-heading: #FCF3EC;
+  --od-body:    #E6D6C6;
+  --od-muted:   #BBA592;
+  --od-border:  #4E3A2C;
 }
 
 /* ══════════════════════════════════════════
-   MODE SOMBRE
+   MODE SOMBRE (espresso) — défaut
 ══════════════════════════════════════════ */
 .dark {
-  --bg-a:      #0F172A;
-  --bg-b:      #1E293B;
-  --bg-footer: #000000;
+  --accent:    #FF7CA6;   /* rose vif lumineux sur espresso */
+  --accent-2:  #FF5C90;
+  --gold:      #FF7CA6;
+  --gold-1:    #FFB3CD;
+  --gold-2:    #F5497E;
 
-  --text-heading: #F1F5F9;
-  --text-body:    #CBD5E1;
-  --text-muted:   #94A3B8;
+  --bg-a:      #1C1410;
+  --bg-b:      #241A13;
+  --bg-dark:   #150F0A;
+  --bg-dark-2: #211812;
+  --bg-footer: #0F0A06;
 
-  --card-bg:     #1E293B;
-  --card-border: #334155;
-  --card-text:   #CBD5E1;
-  --card-muted:  #64748B;
+  --text-heading: #FCF3EC;
+  --text-body:    #E0D0BE;
+  --text-muted:   #B2A08C;
 
-  --skill-card-bg:     #0F172A;
-  --skill-card-border: #1E293B;
-  --skill-label:       #94A3B8;
+  --card-bg:     #251B13;
+  --card-border: #3B2C1F;
 
-  --navbar-scrolled-bg:   rgba(2, 8, 23, 0.96);
-  --navbar-border:        #1E293B;
-  --nav-text:             #CBD5E1;
-  --lang-active-bg:       #3B82F6;
-  --lang-active-text:     #ffffff;
-  --lang-inactive-bg:     #1E293B;
-  --lang-inactive-text:   #CBD5E1;
-  --lang-inactive-border: #334155;
-  --hamburger-color:      #CBD5E1;
-  --mobile-menu-bg:       #0F172A;
-  --mobile-menu-border:   #1E293B;
-  --mobile-link-text:     #CBD5E1;
+  --skill-card-bg:     #1F1710;
+  --skill-card-border: #342619;
+  --skill-label:       #BCAB94;
 
-  --input-border:       #334155;
-  --input-text:         #F1F5F9;
-  --input-placeholder:  #64748B;
-  --input-focus-border: #3B82F6;
+  --navbar-scrolled-bg:   rgba(21, 15, 10, 0.82);
+  --navbar-border:        #3A2A22;
+  --nav-text:             #F1E4D4;
+  --control-bg:           rgba(255, 255, 255, 0.05);
+  --control-border:       #46332A;
+  --control-active-bg:    #FF7CA6;
+  --control-active-text:  #2A0E18;
+  --control-inactive-text:#E7D8C7;
+  --hamburger-color:      #F1E4D4;
+  --mobile-menu-bg:       #1C1410;
+  --mobile-menu-border:   #3A2A22;
+  --mobile-link-text:     #F1E4D4;
 
-  --divider: #1E293B;
+  --input-bg:           rgba(255, 255, 255, 0.03);
+  --input-border:       #46332A;
+  --input-text:         #FCF3EC;
+  --input-placeholder:  #9A8672;
+  --input-focus-border: #FF7CA6;
+
+  --divider: #3A2A22;
+}
+
+/* ══════════════════════════════════════════
+   MAP TAILWIND — classes sémantiques réactives au thème
+   (bg-espresso, text-heading, text-accent, from-gold-1, border-cardline…)
+══════════════════════════════════════════ */
+@theme inline {
+  --color-espresso:   var(--bg-dark);
+  --color-espresso-2: var(--bg-dark-2);
+  --color-footer:     var(--bg-footer);
+  --color-cream:      var(--bg-a);
+  --color-cream-2:    var(--bg-b);
+
+  --color-heading: var(--text-heading);
+  --color-body:    var(--text-body);
+  --color-muted:   var(--text-muted);
+
+  --color-accent:   var(--accent);
+  --color-accent-2: var(--accent-2);
+  --color-gold:     var(--gold);
+  --color-gold-1:   var(--gold-1);
+  --color-gold-2:   var(--gold-2);
+
+  --color-card:      var(--card-bg);
+  --color-cardline:  var(--card-border);
+  --color-skill:     var(--skill-card-bg);
+  --color-skillline: var(--skill-card-border);
+  --color-skilllabel:var(--skill-label);
+
+  --color-od-heading: var(--od-heading);
+  --color-od-body:    var(--od-body);
+  --color-od-muted:   var(--od-muted);
+  --color-od-line:    var(--od-border);
+
+  --color-nav: var(--nav-text);
 }
 
 /* ══════════════════════════════════════════
    BASE
 ══════════════════════════════════════════ */
-* { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
 
 body {
   font-family: 'Inter', sans-serif;
   background-color: var(--bg-a);
   color: var(--text-heading);
   transition: background-color 0.3s ease, color 0.3s ease;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  font-style: normal;
 }
 
-p   { font-family: 'Inter', sans-serif; }
-h1, h2 { font-family: 'Playfair Display', serif; }
-h3, h4, h5, h6 { font-family: 'Montserrat', sans-serif; }
+/* Titres : serif Fraunces */
+.font-display { font-family: 'Fraunces', 'Times New Roman', serif; font-optical-sizing: auto; font-style: normal; }
+h1, h2, h3 { font-family: 'Fraunces', 'Times New Roman', serif; font-optical-sizing: auto; }
+h4, h5, h6 { font-family: 'Inter', sans-serif; }
 
-::-webkit-scrollbar { width: 6px; }
-::-webkit-scrollbar-track { background: var(--bg-b); }
-::-webkit-scrollbar-thumb { background: var(--blue); border-radius: 3px; }
+/* Jamais d'italique dans le projet */
+* { font-style: normal !important; }
+
+/* Petites capitales / labels */
+.eyebrow {
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+
+/* Texte dégradé rose */
+.text-gold {
+  background: linear-gradient(135deg, var(--gold-1), var(--gold-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Grand chiffre fantôme */
+.ghost-number {
+  font-family: 'Fraunces', serif;
+  font-weight: 600;
+  line-height: 0.8;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--card-border);
+  opacity: 0.5;
+  user-select: none;
+}
+
+/* Marquee / bandeau défilant */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+.animate-marquee {
+  display: inline-flex;
+  white-space: nowrap;
+  animation: marquee 34s linear infinite;
+}
+.animate-marquee:hover { animation-play-state: paused; }
+
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--bg-dark); }
+::-webkit-scrollbar-thumb { background: var(--gold-2); border-radius: 4px; }
+::selection { background: rgba(216, 27, 96, 0.3); color: inherit; }
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
