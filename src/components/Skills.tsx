@@ -3,14 +3,18 @@ import { useTranslation } from 'react-i18next';
 import type { IconType } from 'react-icons';
 import {
   SiHtml5, SiCss, SiJavascript, SiTypescript,
-  SiReact, SiNextdotjs, SiTailwindcss, SiBootstrap,
+  SiReact, SiNextdotjs, SiAstro, SiTailwindcss, SiBootstrap,
   SiFigma, SiVite, SiFramer,
   SiNodedotjs, SiSpringboot, SiSpringsecurity, SiThymeleaf, SiOpenjdk,
-  SiGit, SiIntellijidea, SiAndroidstudio, SiFlutter,
+  SiGit, SiIntellijidea, SiAndroidstudio, SiFlutter, SiCursor,
   SiPostgresql, SiMysql, SiSqlite, SiVercel, SiXampp,
 } from 'react-icons/si';
+// VS Code, SQL Server et WAMP n'ont plus de logo de marque dans Simple Icons :
+// on utilise des icônes lucide génériques avec leurs couleurs de marque.
+import { Code2, Database, Server } from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
 
-type Skill = { icon: IconType; label: string; color: string };
+type Skill = { icon: IconType | LucideIcon; label: string; color: string };
 type Category = { label: string; color: string; skills: Skill[] };
 
 const categories: Category[] = [
@@ -24,6 +28,7 @@ const categories: Category[] = [
       { icon: SiTypescript, label: 'TypeScript', color: '#3178C6' },
       { icon: SiReact, label: 'React', color: '#00B0CC' },
       { icon: SiNextdotjs, label: 'Next.js', color: '#666666' },
+      { icon: SiAstro, label: 'Astro', color: '#FF5D01' },
       { icon: SiTailwindcss, label: 'Tailwind CSS', color: '#06B6D4' },
       { icon: SiBootstrap, label: 'Bootstrap', color: '#7952B3' },
       { icon: SiFigma, label: 'Figma', color: '#F24E1E' },
@@ -47,6 +52,8 @@ const categories: Category[] = [
     color: '#C2185B',
     skills: [
       { icon: SiGit, label: 'Git', color: '#F05032' },
+      { icon: Code2, label: 'VS Code', color: '#007ACC' },
+      { icon: SiCursor, label: 'Cursor', color: '#8A8A8A' },
       { icon: SiIntellijidea, label: 'IntelliJ IDEA', color: '#FE315D' },
       { icon: SiAndroidstudio, label: 'Android Studio', color: '#3DDC84' },
       { icon: SiFlutter, label: 'Flutter', color: '#0085BA' },
@@ -59,8 +66,10 @@ const categories: Category[] = [
     skills: [
       { icon: SiPostgresql, label: 'PostgreSQL', color: '#336791' },
       { icon: SiMysql, label: 'MySQL', color: '#00758F' },
+      { icon: Database, label: 'SQL Server', color: '#CC2927' },
       { icon: SiSqlite, label: 'SQLite', color: '#4A90D9' },
       { icon: SiXampp, label: 'XAMPP', color: '#FB9600' },
+      { icon: Server, label: 'WAMP', color: '#D6435B' },
     ],
   },
 ];

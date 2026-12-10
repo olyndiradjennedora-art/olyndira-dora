@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import Marquee from './Marquee';
 import heroBg from '../assets/hero-bg.jpg';
+import profilePhoto from '../assets/profile.jpeg';
 
 export default function Hero() {
   const { t } = useTranslation();
@@ -21,16 +22,16 @@ export default function Hero() {
       {/* Contenu centré */}
       <div className="relative z-10 max-w-4xl mx-auto px-6 w-full flex-1 flex flex-col items-center justify-center text-center">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
+          initial={{ opacity: 0, scale: 0.8 }}
+          animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.6 }}
-          className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full mb-7 border border-od-line bg-[rgba(255,124,166,0.1)] backdrop-blur-sm"
+          className="mb-6 rounded-full p-[2.5px] bg-gradient-to-br from-gold-1 to-gold-2 shadow-lg shadow-[rgba(255,124,166,0.25)]"
         >
-          <span className="relative flex h-2 w-2">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full opacity-60 bg-gold" />
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-gold" />
-          </span>
-          <span className="eyebrow text-[10px] text-od-body">{t('hero.badge')}</span>
+          <img
+            src={profilePhoto}
+            alt="Olyndira Djenne DORA"
+            className="w-24 h-24 rounded-full object-cover object-[50%_16%]"
+          />
         </motion.div>
 
         <motion.p

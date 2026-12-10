@@ -3,7 +3,6 @@ import { useRef } from 'react';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Check } from 'lucide-react';
-import profilePhoto from '../assets/profile.jpeg';
 
 function FadeUp({ children, delay = 0 }: { children: ReactNode; delay?: number }) {
   const ref = useRef(null);
@@ -36,20 +35,7 @@ export default function About() {
           </div>
         </FadeUp>
 
-        <div className="grid md:grid-cols-2 gap-12 md:gap-16 items-center">
-          {/* Photo — fondue, sans cadre */}
-          <FadeUp delay={0.1}>
-            <div className="flex justify-center md:justify-start">
-              <div className="relative w-full max-w-sm">
-                <div className="absolute -inset-4 rounded-[32px] opacity-30 blur-2xl bg-[radial-gradient(circle_at_50%_40%,var(--gold)_0%,transparent_70%)]" />
-                <div className="relative overflow-hidden rounded-[26px] border border-cardline">
-                  <img src={profilePhoto} alt="Olyndira Djenne DORA" className="w-full object-cover object-top aspect-[4/5]" />
-                  <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_50%_35%,transparent_60%,rgba(28,20,16,0.35)_100%)]" />
-                </div>
-              </div>
-            </div>
-          </FadeUp>
-
+        <div className="max-w-3xl mx-auto">
           {/* Bio */}
           <div className="space-y-6">
             <FadeUp delay={0.2}>

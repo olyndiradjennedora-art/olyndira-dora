@@ -1,7 +1,6 @@
 /*
-  Monogramme ODD — Olyndira Djenne DORA
-  Marque typographique haut de gamme SANS médaillon :
-  deux lettres sérif « O » et « D » entrelacées (profondeur bi-ton) + filet fin.
+  Logo ODD — Olyndira Djenne DORA
+  Marque officielle : fichier `public/logo.png` (monogramme « DoD », dégradé rose).
   variant="emblem"     -> monogramme seul
   variant="horizontal" -> monogramme + nom
 */
@@ -14,53 +13,15 @@ type LogoProps = {
 };
 
 function Emblem({ size = 44 }: { size?: number }) {
-  // ratio ~ 76/64
-  const w = (size * 76) / 64;
   return (
-    <svg
-      width={w}
-      height={size}
-      viewBox="0 0 76 64"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
+    <img
+      src="/logo.png"
+      alt=""
       aria-hidden="true"
-    >
-      <defs>
-        <linearGradient id="oddRose" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="var(--gold-1)" />
-          <stop offset="55%" stopColor="var(--gold)" />
-          <stop offset="100%" stopColor="var(--gold-2)" />
-        </linearGradient>
-      </defs>
-
-      {/* Lettre arrière « O » — ton profond, légèrement en retrait */}
-      <text
-        x="2"
-        y="47"
-        fontFamily="'Fraunces', serif"
-        fontWeight="600"
-        fontSize="54"
-        fill="var(--accent-2)"
-        opacity="0.9"
-      >
-        O
-      </text>
-
-      {/* Lettre avant « D » — dégradé rose, entrelacée */}
-      <text
-        x="28"
-        y="47"
-        fontFamily="'Fraunces', serif"
-        fontWeight="600"
-        fontSize="54"
-        fill="url(#oddRose)"
-      >
-        D
-      </text>
-
-      {/* Filet fin couture */}
-      <line x1="4" y1="56" x2="66" y2="56" stroke="url(#oddRose)" strokeWidth="1.4" strokeLinecap="round" />
-    </svg>
+      className="object-contain select-none"
+      style={{ height: size * 1.25, width: 'auto' }}
+      draggable={false}
+    />
   );
 }
 
