@@ -74,15 +74,12 @@ export default function Logo({ variant = 'emblem', size = 44, className = '', na
             className="font-display"
             style={{
               fontWeight: 600,
-              fontSize: size * 0.44,
-              letterSpacing: '0.04em',
+              fontSize: size * 0.4,
+              letterSpacing: '0.03em',
               color: nameColor || 'var(--text-heading)',
             }}
           >
-            Olyndira&nbsp;DORA
-          </span>
-          <span className="eyebrow" style={{ fontSize: size * 0.18, color: 'var(--accent)', marginTop: 4 }}>
-            Djenne · Dev
+            Olyndira&nbsp;Djenne&nbsp;DORA
           </span>
         </span>
       </span>

@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import Marquee from './Marquee';
-import heroBg from '../assets/service-web.jpg';
+import heroBg from '../assets/hero-bg.jpg';
 
 export default function Hero() {
   const { t } = useTranslation();
@@ -12,9 +12,9 @@ export default function Hero() {
     <section id="home" className="relative min-h-screen flex flex-col justify-center pt-28 pb-6 overflow-hidden bg-espresso">
       {/* Image de fond */}
       <img src={heroBg} alt="" aria-hidden="true" className="absolute inset-0 w-full h-full object-cover object-center" />
-      {/* Voiles de contraste espresso + rose */}
-      <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(21,15,10,0.84),rgba(21,15,10,0.74)_45%,var(--bg-dark))]" />
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_38%,rgba(21,15,10,0.1),rgba(21,15,10,0.9))]" />
+      {/* Voiles de contraste — s'adaptent au thème (clair en thème clair, sombre en thème sombre) */}
+      <div className="absolute inset-0 bg-[linear-gradient(to_bottom,var(--hero-veil-1),var(--hero-veil-2)_45%,var(--hero-veil-end))]" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_38%,var(--hero-radial-1),var(--hero-radial-2))]" />
       <div className="pointer-events-none absolute -top-40 -right-32 w-[40rem] h-[40rem] rounded-full opacity-25 blur-3xl bg-[radial-gradient(circle,var(--gold)_0%,transparent_65%)]" />
       <div className="pointer-events-none absolute -bottom-32 -left-32 w-[32rem] h-[32rem] rounded-full opacity-25 blur-3xl bg-[radial-gradient(circle,var(--gold-2)_0%,transparent_65%)]" />
 
@@ -46,7 +46,8 @@ export default function Hero() {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, delay: 0.1 }}
-          className="font-display font-medium text-od-heading max-w-3xl leading-[1.05] tracking-[-0.01em] text-[clamp(2.5rem,6vw,4.6rem)] [text-shadow:0_2px_30px_rgba(0,0,0,0.5)]"
+          className="font-display font-medium text-od-heading max-w-3xl leading-[1.05] tracking-[-0.01em] text-[clamp(2.5rem,6vw,4.6rem)]"
+          style={{ textShadow: 'var(--hero-text-shadow)' }}
         >
           {t('hero.title')}
         </motion.h1>
@@ -55,7 +56,8 @@ export default function Hero() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.3 }}
-          className="mt-7 max-w-2xl text-[17px] leading-relaxed text-od-body [text-shadow:0_1px_18px_rgba(0,0,0,0.5)]"
+          className="mt-7 max-w-2xl text-[17px] leading-relaxed text-od-body"
+          style={{ textShadow: 'var(--hero-text-shadow)' }}
         >
           {t('hero.tagline')}
         </motion.p>

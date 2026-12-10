@@ -16,16 +16,6 @@ const navLinks = [
   { key: 'contact', to: '/#contact' },
 ] as const;
 
-// En haut de page, la navbar est transparente au-dessus du hero (toujours sombre
-// dans les DEUX thèmes) : on force des couleurs claires en surchargeant les variables.
-const topVars = {
-  '--nav-text': 'var(--od-heading)',
-  '--control-inactive-text': 'var(--od-body)',
-  '--control-border': 'var(--od-border)',
-  '--control-bg': 'rgba(255,255,255,0.06)',
-  '--hamburger-color': 'var(--od-heading)',
-} as CSSProperties;
-
 export default function Navbar() {
   const { t } = useTranslation();
   const [scrolled, setScrolled] = useState(false);
@@ -39,7 +29,7 @@ export default function Navbar() {
 
   const barStyle: CSSProperties = scrolled
     ? { background: 'var(--navbar-scrolled-bg)', borderColor: 'var(--navbar-border)' }
-    : { ...topVars, background: 'transparent', borderColor: 'transparent' };
+    : { background: 'transparent', borderColor: 'transparent' };
 
   return (
     <motion.nav
@@ -47,7 +37,6 @@ export default function Navbar() {
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.6, ease: 'easeOut' }}
       className="fixed top-0 inset-x-0 z-50 px-4 pt-3 md:pt-4"
-      style={scrolled ? undefined : topVars}
     >
       <div
         className={`max-w-6xl mx-auto flex items-center justify-between px-5 md:px-6 rounded-2xl border transition-all duration-300 ${
@@ -58,7 +47,7 @@ export default function Navbar() {
         {/* Logo */}
         <Link to="/" className="flex items-center gap-2 group" aria-label="Olyndira Djenne DORA">
           <span className="transition-transform duration-300 group-hover:scale-[1.04]">
-            <Logo variant="horizontal" size={38} nameColor={scrolled ? 'var(--text-heading)' : 'var(--od-heading)'} />
+            <Logo variant="horizontal" size={38} nameColor="var(--text-heading)" />
           </span>
         </Link>
 

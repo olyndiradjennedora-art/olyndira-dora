@@ -1,6 +1,7 @@
 import munasphereScreenshot from '../assets/munasphere-screenshot.png';
 import lyndiraScreenshot from '../assets/lyndira-screenshot.png';
 import eliaaraScreenshot from '../assets/eliaara-screenshot.png';
+import sknScreenshot from '../assets/skn-screenshot.png';
 
 /**
  * Source unique des projets.
@@ -47,6 +48,15 @@ export const projects: ProjectMeta[] = [
     liveUrl: 'https://eliaara.vercel.app/',
     year: '2026',
     tech: ['React', 'Tailwind CSS', 'Vite', 'Vercel'],
+  },
+  {
+    slug: 'skn',
+    screenshot: sknScreenshot,
+    initials: 'SK',
+    color: '#E85D20',
+    liveUrl: 'https://skn-valid-ship.vercel.app/',
+    year: '2026',
+    tech: ['React', 'Tailwind CSS', 'Vite', 'Framer Motion', 'Vercel'],
   },
 ];
 

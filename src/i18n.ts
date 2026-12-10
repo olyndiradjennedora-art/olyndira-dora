@@ -157,6 +157,13 @@ const resources = {
             description: 'A showcase website for the Eliaara clothing collection, blending timeless elegance and modern craftsmanship.',
             overview: 'A website to showcase the Eliaara collection. This clothing collection combines timeless elegance and modern craftsmanship, featuring unique pieces designed for fashion enthusiasts seeking style and quality. The showcase highlights each piece through a refined, minimal and image-led interface.',
           },
+          skn: {
+            title: 'SKN Valid&Ship — Shopping Assistant',
+            category: 'Service Platform',
+            role: 'Web design & development',
+            description: 'A platform for SKN Valid&Ship, an agency in Bangui that helps clients order from international e-commerce sites.',
+            overview: 'A website for SKN Valid&Ship, an international shopping-assistance agency based in Bangui, Central African Republic. The service helps customers buy from global platforms such as SHEIN, Amazon, AliExpress, Temu, Alibaba and ZARA — handling product search, payment, order validation, tracking and delivery. Built around the promise "Order the world from your home", the site presents the services, a clear six-step process, client testimonials and the founder, through a clean, modern interface with WhatsApp integration.',
+          },
         },
       },
       faq: {
@@ -376,6 +383,13 @@ const resources = {
             role: 'Conception & développement web',
             description: 'Site vitrine pour la collection Eliaara, alliant élégance intemporelle et artisanat moderne.',
             overview: "Un site web pour présenter la collection Eliaara. Cette collection de vêtements allie élégance intemporelle et artisanat moderne, mettant en valeur des pièces uniques conçues pour les amateurs de mode à la recherche de style et de qualité. La vitrine met en avant chaque pièce à travers une interface raffinée, minimale et guidée par l'image.",
+          },
+          skn: {
+            title: 'SKN Valid&Ship — Assistant d\'achat',
+            category: 'Plateforme de service',
+            role: 'Conception & développement web',
+            description: "Plateforme pour SKN Valid&Ship, une agence de Bangui qui aide ses clients à commander sur les sites e-commerce internationaux.",
+            overview: "Site web pour SKN Valid&Ship, une agence d'assistance à l'achat international basée à Bangui, en République centrafricaine. Le service aide les clients à commander sur des plateformes mondiales comme SHEIN, Amazon, AliExpress, Temu, Alibaba et ZARA — en prenant en charge la recherche de produits, le paiement, la validation de commande, le suivi et la livraison. Construit autour de la promesse « Commandez le monde depuis chez vous », le site présente les services, un processus clair en six étapes, des témoignages clients et la fondatrice, à travers une interface moderne et épurée avec intégration WhatsApp.",
           },
         },
       },

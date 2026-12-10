@@ -6,13 +6,13 @@ import { Send, Check, Github, Linkedin, Mail, Phone, ChevronDown } from 'lucide-
 
 const socials = [
   { icon: Github, label: 'GitHub', href: 'https://github.com/olyndiradjennedora-art' },
-  { icon: Linkedin, label: 'LinkedIn', href: 'https://linkedin.com' },
+  { icon: Linkedin, label: 'LinkedIn', href: 'https://www.linkedin.com/in/olyndira-djenne-dora-b38254413' },
   { icon: Phone, label: 'Phone', href: 'tel:+23672166776' },
   { icon: Mail, label: 'Email', href: 'mailto:olyndiradjennedora@gmail.com' },
 ];
 
 const fieldCls =
-  'w-full rounded-[10px] px-4 py-3.5 text-[14px] bg-[rgba(255,255,255,0.03)] border border-od-line text-od-heading outline-none transition-colors placeholder:text-od-muted focus:border-[var(--gold)]';
+  'w-full rounded-[10px] px-4 py-3.5 text-[14px] bg-[var(--input-bg)] border border-[var(--input-border)] text-[var(--input-text)] outline-none transition-colors placeholder:text-[var(--input-placeholder)] focus:border-[var(--gold)]';
 
 export default function Contact() {
   const { t } = useTranslation();
@@ -78,7 +78,7 @@ export default function Contact() {
             viewport={{ once: true }}
             transition={{ duration: 0.7, delay: 0.1 }}
             onSubmit={handleSubmit}
-            className="space-y-5 rounded-2xl p-6 sm:p-8 bg-[rgba(255,255,255,0.02)] border border-od-line"
+            className="space-y-5 rounded-2xl p-6 sm:p-8 bg-card border border-cardline"
           >
             <div className="flex flex-col gap-2">
               <label className={labelCls}>{t('contact.name')}</label>

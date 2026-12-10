@@ -28,7 +28,7 @@ export default function Projects() {
           <p className="mt-4 max-w-xl mx-auto leading-relaxed text-[16px] text-muted">{t('projects.description')}</p>
         </motion.div>
 
-        <div className="space-y-8">
+        <div className="grid sm:grid-cols-2 gap-8">
           {projects.map((p, i) => {
             const base = `projects.items.${p.slug}`;
             const title = t(`${base}.title`);
@@ -40,39 +40,37 @@ export default function Projects() {
                 initial={{ opacity: 0, y: 40 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: i * 0.1, duration: 0.6 }}
+                transition={{ delay: (i % 2) * 0.1, duration: 0.6 }}
                 whileHover={{ y: -4 }}
-                className="group grid md:grid-cols-5 overflow-hidden rounded-2xl bg-card border border-cardline transition-all duration-300 hover:shadow-2xl"
+                className="group flex flex-col overflow-hidden rounded-2xl bg-card border border-cardline transition-all duration-300 hover:shadow-2xl"
               >
-                <Link to={`/projets/${p.slug}`} className="md:col-span-2 min-h-56 relative overflow-hidden block" aria-label={title}>
+                <Link to={`/projets/${p.slug}`} className="relative overflow-hidden block aspect-[16/10]" aria-label={title}>
                   <img
                     src={p.screenshot}
                     alt={`${title} — aperçu`}
                     className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
-                    style={{ minHeight: '224px' }}
                   />
                   <div className="absolute top-0 left-0 right-0 h-1" style={{ background: `linear-gradient(90deg, ${p.color}, ${p.color}50)` }} />
                 </Link>
 
-                <div className="md:col-span-3 p-8 flex flex-col justify-between gap-6">
+                <div className="p-7 flex flex-col flex-1 gap-6">
                   <div>
                     <span className="inline-block text-xs tracking-[0.2em] uppercase font-semibold px-3 py-1 rounded-full mb-3" style={{ background: `${p.color}18`, color: p.color }}>
                       {category}
                     </span>
-                    <h3 className="font-display font-semibold mb-3 text-[24px] leading-tight text-heading">{title}</h3>
+                    <h3 className="font-display font-semibold mb-3 text-[22px] leading-tight text-heading">{title}</h3>
                     <p className="text-[14px] leading-[1.75] text-muted">{description}</p>
                   </div>
 
-                  <div>
+                  <div className="mt-auto">
                     <div className="h-px mb-5 bg-cardline" />
-                    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                    <div className="flex items-center justify-between gap-3">
                       <div className="flex items-center gap-3 min-w-0">
                         <div className="w-11 h-11 rounded-full flex items-center justify-center shrink-0 font-bold text-sm text-white" style={{ background: `linear-gradient(135deg, ${p.color}, ${p.color}99)` }}>
                           {p.initials}
                         </div>
                         <div className="min-w-0">
-                          <p className="font-semibold truncate text-[14px] text-heading">{title}</p>
-                          <p className="truncate mt-0.5 text-[12px] text-muted">{p.year} · {category}</p>
+                          <p className="truncate text-[12px] text-muted">{p.year} · {category}</p>
                         </div>
                       </div>
 

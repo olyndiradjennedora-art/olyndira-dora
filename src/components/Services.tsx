@@ -1,10 +1,9 @@
-import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import {
   Globe, Monitor, Smartphone, PenTool, Layers, UploadCloud,
-  ArrowUpRight, Plus, Minus, Check,
+  ArrowUpRight, Check,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import type { ServiceItem } from '../types';
@@ -28,7 +27,6 @@ const media: Record<string, { img: string; icon: LucideIcon }> = {
 export default function Services() {
   const { t } = useTranslation();
   const items = t('services.items', { returnObjects: true }) as ServiceItem[];
-  const [open, setOpen] = useState<string | null>(null);
 
   return (
     <section id="services" className="relative py-24 md:py-32 overflow-hidden bg-cream-2">
@@ -55,7 +53,6 @@ export default function Services() {
           {items.map((srv, i) => {
             const m = media[srv.key] ?? media.web;
             const Icon = m.icon;
-            const isOpen = open === srv.key;
             return (
               <motion.article
                 key={srv.key}
@@ -76,36 +73,16 @@ export default function Services() {
 
                 <div className="p-6 flex flex-col flex-1">
                   <h3 className="font-display font-semibold mb-3 text-[21px] leading-tight text-heading">{srv.title}</h3>
-                  <p className="flex-1 text-[14px] leading-[1.7] text-muted">{srv.description}</p>
+                  <p className="text-[14px] leading-[1.7] text-muted">{srv.description}</p>
 
-                  <AnimatePresence initial={false}>
-                    {isOpen && (
-                      <motion.ul
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: 'auto', opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.3, ease: 'easeInOut' }}
-                        className="overflow-hidden mt-4 space-y-2"
-                      >
-                        {srv.bullets.map((b) => (
-                          <li key={b} className="flex items-start gap-2 text-[13.5px] text-body">
-                            <Check size={14} strokeWidth={2.5} className="shrink-0 mt-0.5 text-accent" />
-                            {b}
-                          </li>
-                        ))}
-                      </motion.ul>
-                    )}
-                  </AnimatePresence>
-
-                  <button
-                    type="button"
-                    onClick={() => setOpen(isOpen ? null : srv.key)}
-                    aria-expanded={isOpen}
-                    className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold tracking-widest uppercase self-start text-accent"
-                  >
-                    {isOpen ? <Minus size={14} /> : <Plus size={14} />}
-                    {t('services.learnMore')}
-                  </button>
+                  <ul className="mt-5 space-y-2">
+                    {srv.bullets.map((b) => (
+                      <li key={b} className="flex items-start gap-2 text-[13.5px] text-body">
+                        <Check size={14} strokeWidth={2.5} className="shrink-0 mt-0.5 text-accent" />
+                        {b}
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               </motion.article>
             );

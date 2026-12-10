@@ -13,7 +13,7 @@ const navLinks = [
 
 const socials = [
   { icon: Github, label: 'GitHub', href: 'https://github.com/olyndiradjennedora-art' },
-  { icon: Linkedin, label: 'LinkedIn', href: 'https://linkedin.com' },
+  { icon: Linkedin, label: 'LinkedIn', href: 'https://www.linkedin.com/in/olyndira-djenne-dora-b38254413' },
   { icon: Phone, label: 'Phone', href: 'tel:+23672166776' },
   { icon: Mail, label: 'Email', href: 'mailto:olyndiradjennedora@gmail.com' },
 ];
@@ -70,7 +70,7 @@ export default function Footer() {
         </div>
 
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-od-line">
-          <p className="text-[13px] text-od-muted">© {year} — {t('footer.copyright', { name: 'Olyndira Djenne DORA' })}</p>
+          <p className="text-[13px] text-od-muted">© {year} — {t('footer.copyright', { name: 'Olyndira DORA' })}</p>
           <div className="flex items-center gap-5">
             <Link to="/mentions-legales" className="text-[13px] text-od-muted transition-colors hover:text-accent">{t('footer.legal')}</Link>
             <p className="eyebrow text-[10px] text-od-muted opacity-70">{t('footer.rights')}</p>

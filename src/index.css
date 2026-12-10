@@ -15,11 +15,11 @@
   --gold-2:    #D81B60;   /* dégradé rose foncé */
 
   /* Sections */
-  --bg-a:      #F7E7E4;   /* blush crème (Skills, FAQ) */
-  --bg-b:      #FCF1EE;   /* blush clair (About, Projects, Services) */
-  --bg-dark:   #1C1410;   /* espresso (sections sombres) */
-  --bg-dark-2: #241A13;
-  --bg-footer: #140E0A;
+  --bg-a:      #F7F0EE;   /* clair (Skills, FAQ) */
+  --bg-b:      #FEFAF9;   /* clair lumineux (About, Projects, Services) */
+  --bg-dark:   #F3EAE6;   /* surface claire (Stats, Process, Contact, détail) */
+  --bg-dark-2: #EFE4DF;
+  --bg-footer: #ECE1DC;   /* pied de page clair */
 
   /* Textes */
   --text-heading: #20100A;
@@ -58,11 +58,20 @@
 
   --divider: #EAD2CC;
 
-  /* Sections toujours sombres (Hero, Stats, Contact, pages détail) */
-  --od-heading: #FCF3EC;
-  --od-body:    #E6D6C6;
-  --od-muted:   #BBA592;
-  --od-border:  #4E3A2C;
+  /* Sections "dark" (Stats, Process, Contact, Footer, détail) : suivent le thème.
+     En thème CLAIR → surfaces claires + texte foncé */
+  --od-heading: #20100A;
+  --od-body:    #46302A;
+  --od-muted:   #6E5349;
+  --od-border:  #E7D2CC;
+
+  /* Hero : voile + ombre de texte suivant le thème (CLAIR → voile clair, texte foncé) */
+  --hero-veil-1:   rgba(247, 240, 238, 0.86);
+  --hero-veil-2:   rgba(247, 240, 238, 0.72);
+  --hero-veil-end: var(--bg-a);
+  --hero-radial-1: rgba(247, 240, 238, 0.12);
+  --hero-radial-2: rgba(247, 240, 238, 0.80);
+  --hero-text-shadow: 0 1px 22px rgba(255, 255, 255, 0.75);
 }
 
 /* ══════════════════════════════════════════
@@ -75,43 +84,57 @@
   --gold-1:    #FFB3CD;
   --gold-2:    #F5497E;
 
-  --bg-a:      #1C1410;
-  --bg-b:      #241A13;
-  --bg-dark:   #150F0A;
-  --bg-dark-2: #211812;
-  --bg-footer: #0F0A06;
+  --bg-a:      #0C0C0D;
+  --bg-b:      #121214;
+  --bg-dark:   #000000;
+  --bg-dark-2: #0A0A0B;
+  --bg-footer: #000000;
 
   --text-heading: #FCF3EC;
   --text-body:    #E0D0BE;
   --text-muted:   #B2A08C;
 
-  --card-bg:     #251B13;
-  --card-border: #3B2C1F;
+  --card-bg:     #171719;
+  --card-border: #2B2B30;
 
-  --skill-card-bg:     #1F1710;
-  --skill-card-border: #342619;
+  --skill-card-bg:     #141416;
+  --skill-card-border: #2B2B30;
   --skill-label:       #BCAB94;
 
-  --navbar-scrolled-bg:   rgba(21, 15, 10, 0.82);
-  --navbar-border:        #3A2A22;
+  --navbar-scrolled-bg:   rgba(0, 0, 0, 0.82);
+  --navbar-border:        #26262B;
   --nav-text:             #F1E4D4;
   --control-bg:           rgba(255, 255, 255, 0.05);
-  --control-border:       #46332A;
+  --control-border:       #33333A;
   --control-active-bg:    #FF7CA6;
   --control-active-text:  #2A0E18;
   --control-inactive-text:#E7D8C7;
   --hamburger-color:      #F1E4D4;
-  --mobile-menu-bg:       #1C1410;
-  --mobile-menu-border:   #3A2A22;
+  --mobile-menu-bg:       #0C0C0D;
+  --mobile-menu-border:   #26262B;
   --mobile-link-text:     #F1E4D4;
 
   --input-bg:           rgba(255, 255, 255, 0.03);
-  --input-border:       #46332A;
+  --input-border:       #33333A;
   --input-text:         #FCF3EC;
   --input-placeholder:  #9A8672;
   --input-focus-border: #FF7CA6;
 
-  --divider: #3A2A22;
+  --divider: #26262B;
+
+  /* Sections "dark" (Stats, Process, Contact, Footer, détail) — noires en thème sombre */
+  --od-heading: #FCF3EC;
+  --od-body:    #E0D0BE;
+  --od-muted:   #B2A08C;
+  --od-border:  #2B2B30;
+
+  /* Hero : voile sombre + texte clair en thème sombre */
+  --hero-veil-1:   rgba(0, 0, 0, 0.86);
+  --hero-veil-2:   rgba(0, 0, 0, 0.74);
+  --hero-veil-end: var(--bg-dark);
+  --hero-radial-1: rgba(0, 0, 0, 0.10);
+  --hero-radial-2: rgba(0, 0, 0, 0.92);
+  --hero-text-shadow: 0 2px 30px rgba(0, 0, 0, 0.55);
 }
 
 /* ══════════════════════════════════════════
