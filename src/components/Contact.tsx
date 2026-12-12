@@ -2,14 +2,7 @@ import { useState } from 'react';
 import type { FormEvent } from 'react';
 import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
-import { Send, Check, Github, Linkedin, Mail, Phone, ChevronDown } from 'lucide-react';
-
-const socials = [
-  { icon: Github, label: 'GitHub', href: 'https://github.com/olyndiradjennedora-art' },
-  { icon: Linkedin, label: 'LinkedIn', href: 'https://www.linkedin.com/in/olyndira-djenne-dora-b38254413' },
-  { icon: Phone, label: 'Phone', href: 'tel:+23672166776' },
-  { icon: Mail, label: 'Email', href: 'mailto:olyndiradjennedora@gmail.com' },
-];
+import { Send, Check, ChevronDown } from 'lucide-react';
 
 const fieldCls =
   'w-full rounded-[10px] px-4 py-3.5 text-[14px] bg-[var(--input-bg)] border border-[var(--input-border)] text-[var(--input-text)] outline-none transition-colors placeholder:text-[var(--input-placeholder)] focus:border-[var(--gold)]';
@@ -46,29 +39,10 @@ export default function Contact() {
               <span className="h-px w-12 bg-gold opacity-50" />
               <span className="eyebrow text-[11px] text-gold">{t('contact.eyebrow')}</span>
             </div>
-            <h2 className="font-display font-medium leading-[1.1] text-[clamp(2.2rem,5vw,3.6rem)] text-od-heading">
+            <h2 className="font-display font-medium leading-[1.12] text-[clamp(1.7rem,3.6vw,2.6rem)] text-od-heading">
               {t('contact.heading')} <span className="text-gold">{t('contact.highlight')}</span>
             </h2>
             <p className="mt-6 max-w-md leading-relaxed text-[16px] text-od-body">{t('contact.paragraph')}</p>
-
-            <div className="mt-10">
-              <p className={labelCls}>{t('contact.findOnline')}</p>
-              <div className="flex items-center gap-3 mt-4">
-                {socials.map(({ icon: Icon, label, href }) => (
-                  <motion.a
-                    key={label}
-                    href={href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    whileHover={{ scale: 1.1 }}
-                    className="flex items-center justify-center w-11 h-11 rounded-full border border-od-line text-od-body transition-colors hover:text-accent hover:border-[var(--gold)]"
-                    aria-label={label}
-                  >
-                    <Icon size={18} />
-                  </motion.a>
-                ))}
-              </div>
-            </div>
           </motion.div>
 
           {/* Colonne droite : formulaire */}

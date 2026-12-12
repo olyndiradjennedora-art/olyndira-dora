@@ -22,13 +22,13 @@ export default function Projects() {
             <span className="eyebrow text-[11px] text-accent">{t('projects.work')}</span>
             <span className="h-px w-12 bg-gold opacity-50" />
           </div>
-          <h2 className="font-display font-medium text-[clamp(2rem,4.5vw,3.2rem)] text-heading">
+          <h2 className="font-display font-medium text-[clamp(1.5rem,3.2vw,2.3rem)] text-heading">
             {t('projects.title')} <span className="text-gold">{t('projects.highlight')}</span>
           </h2>
           <p className="mt-4 max-w-xl mx-auto leading-relaxed text-[16px] text-muted">{t('projects.description')}</p>
         </motion.div>
 
-        <div className="grid sm:grid-cols-2 gap-8">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {projects.map((p, i) => {
             const base = `projects.items.${p.slug}`;
             const title = t(`${base}.title`);
@@ -53,43 +53,36 @@ export default function Projects() {
                   <div className="absolute top-0 left-0 right-0 h-1" style={{ background: `linear-gradient(90deg, ${p.color}, ${p.color}50)` }} />
                 </Link>
 
-                <div className="p-7 flex flex-col flex-1 gap-6">
+                <div className="p-5 flex flex-col flex-1 gap-4">
                   <div>
-                    <span className="inline-block text-xs tracking-[0.2em] uppercase font-semibold px-3 py-1 rounded-full mb-3" style={{ background: `${p.color}18`, color: p.color }}>
+                    <span className="inline-block text-[10px] tracking-[0.18em] uppercase font-semibold px-2.5 py-1 rounded-full mb-2.5" style={{ background: `${p.color}18`, color: p.color }}>
                       {category}
                     </span>
-                    <h3 className="font-display font-semibold mb-3 text-[22px] leading-tight text-heading">{title}</h3>
-                    <p className="text-[14px] leading-[1.75] text-muted">{description}</p>
+                    <h3 className="font-display font-semibold mb-2 text-[17px] leading-tight text-heading">{title}</h3>
+                    <p className="text-[12.5px] leading-[1.6] text-muted line-clamp-3">{description}</p>
                   </div>
 
                   <div className="mt-auto">
-                    <div className="h-px mb-5 bg-cardline" />
+                    <div className="h-px mb-4 bg-cardline" />
                     <div className="flex items-center justify-between gap-3">
-                      <div className="flex items-center gap-3 min-w-0">
-                        <div className="w-11 h-11 rounded-full flex items-center justify-center shrink-0 font-bold text-sm text-white" style={{ background: `linear-gradient(135deg, ${p.color}, ${p.color}99)` }}>
-                          {p.initials}
-                        </div>
-                        <div className="min-w-0">
-                          <p className="truncate text-[12px] text-muted">{p.year} · {category}</p>
-                        </div>
-                      </div>
+                      <p className="truncate text-[11.5px] text-muted">{p.year} · {category}</p>
 
                       <div className="flex items-center gap-2 shrink-0">
                         <Link
                           to={`/projets/${p.slug}`}
-                          className="flex items-center justify-center gap-1.5 rounded-lg font-semibold tracking-[0.08em] uppercase px-4 py-2.5 text-[11px] bg-heading text-card transition-transform hover:scale-[1.03]"
+                          className="flex items-center justify-center gap-1.5 rounded-lg font-semibold tracking-[0.06em] uppercase px-3 py-2 text-[10.5px] bg-heading text-card transition-transform hover:scale-[1.03]"
                         >
                           {t('projects.viewProject')}
-                          <ArrowUpRight size={14} strokeWidth={2.5} />
+                          <ArrowUpRight size={13} strokeWidth={2.5} />
                         </Link>
                         <a
                           href={p.liveUrl}
                           target="_blank"
                           rel="noopener noreferrer"
                           aria-label={t('projects.liveDemo')}
-                          className="flex items-center justify-center w-10 h-10 rounded-lg border border-cardline text-muted transition-colors hover:text-accent"
+                          className="flex items-center justify-center w-9 h-9 rounded-lg border border-cardline text-muted transition-colors hover:text-accent"
                         >
-                          <ExternalLink size={16} />
+                          <ExternalLink size={15} />
                         </a>
                       </div>
                     </div>

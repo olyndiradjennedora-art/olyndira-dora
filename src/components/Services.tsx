@@ -29,7 +29,7 @@ export default function Services() {
   const items = t('services.items', { returnObjects: true }) as ServiceItem[];
 
   return (
-    <section id="services" className="relative py-24 md:py-32 overflow-hidden bg-cream-2">
+    <section id="services" className="relative py-24 md:py-32 overflow-hidden bg-cream">
       <div className="max-w-6xl mx-auto px-6">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -43,7 +43,7 @@ export default function Services() {
             <span className="eyebrow text-[11px] text-accent">{t('services.eyebrow')}</span>
             <span className="h-px w-12 bg-gold opacity-50" />
           </div>
-          <h2 className="font-display font-medium mx-auto max-w-3xl leading-[1.12] text-[clamp(2rem,4.5vw,3.2rem)] text-heading">
+          <h2 className="font-display font-medium mx-auto max-w-3xl leading-[1.12] text-[clamp(1.5rem,3.2vw,2.3rem)] text-heading">
             {t('services.title')} <span className="text-gold">{t('services.highlight')}</span>
           </h2>
           <p className="mt-5 max-w-xl mx-auto leading-relaxed text-[16px] text-muted">{t('services.description')}</p>

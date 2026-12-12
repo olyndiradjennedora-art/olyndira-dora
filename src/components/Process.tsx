@@ -12,7 +12,7 @@ export default function Process() {
   const steps = t('process.steps', { returnObjects: true }) as ProcessStep[];
 
   return (
-    <section className="py-24 md:py-32 bg-espresso">
+    <section id="process" className="py-24 md:py-32 bg-espresso">
       <div className="max-w-6xl mx-auto px-6">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -26,7 +26,7 @@ export default function Process() {
             <span className="eyebrow text-[11px] text-accent">{t('process.eyebrow')}</span>
             <span className="h-px w-12 bg-gold opacity-50" />
           </div>
-          <h2 className="font-display font-medium mx-auto max-w-2xl leading-[1.12] text-[clamp(2rem,4.5vw,3.2rem)] text-od-heading">
+          <h2 className="font-display font-medium mx-auto max-w-2xl leading-[1.12] text-[clamp(1.5rem,3.2vw,2.3rem)] text-od-heading">
             {t('process.title')} <span className="text-gold">{t('process.highlight')}</span>
           </h2>
           <p className="mt-5 max-w-xl mx-auto leading-relaxed text-[16px] text-od-body">{t('process.description')}</p>

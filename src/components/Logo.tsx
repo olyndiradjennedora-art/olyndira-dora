@@ -40,7 +40,7 @@ export default function Logo({ variant = 'emblem', size = 44, className = '', na
               color: nameColor || 'var(--text-heading)',
             }}
           >
-            Olyndira&nbsp;Djenne&nbsp;DORA
+            Olyndira&nbsp;DORA
           </span>
         </span>
       </span>

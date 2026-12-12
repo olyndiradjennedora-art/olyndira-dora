@@ -3,14 +3,6 @@ import { Link } from 'react-router-dom';
 import { Github, Linkedin, Mail, Phone, MapPin } from 'lucide-react';
 import Logo from './Logo';
 
-const navLinks = [
-  { key: 'services', to: '/#services' },
-  { key: 'about', to: '/#about' },
-  { key: 'skills', to: '/#skills' },
-  { key: 'projects', to: '/#projects' },
-  { key: 'contact', to: '/#contact' },
-] as const;
-
 const socials = [
   { icon: Github, label: 'GitHub', href: 'https://github.com/olyndiradjennedora-art' },
   { icon: Linkedin, label: 'LinkedIn', href: 'https://www.linkedin.com/in/olyndira-djenne-dora-b38254413' },
@@ -25,7 +17,7 @@ export default function Footer() {
   return (
     <footer className="pt-16 pb-8 bg-footer">
       <div className="max-w-6xl mx-auto px-6">
-        <div className="grid md:grid-cols-3 gap-10 pb-12">
+        <div className="grid md:grid-cols-2 gap-10 pb-12">
           {/* Marque */}
           <div>
             <Logo variant="horizontal" size={44} nameColor="var(--od-heading)" />
@@ -36,22 +28,10 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Navigation */}
-          <div>
-            <h4 className="eyebrow text-[11px] mb-5 text-gold">{t('footer.nav')}</h4>
-            <ul className="space-y-3">
-              {navLinks.map(({ key, to }) => (
-                <li key={key}>
-                  <Link to={to} className="text-[14px] text-od-body transition-colors hover:text-accent">{t(`nav.${key}`)}</Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
           {/* Contact */}
-          <div>
+          <div className="md:text-right">
             <h4 className="eyebrow text-[11px] mb-5 text-gold">{t('footer.reach')}</h4>
-            <div className="flex items-center gap-4">
+            <div className="flex items-center gap-4 md:justify-end">
               {socials.map(({ icon: Icon, label, href }) => (
                 <a
                   key={label}

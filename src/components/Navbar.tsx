@@ -9,11 +9,13 @@ import LangSwitch from './LangSwitch';
 import ThemeToggle from './ThemeToggle';
 
 const navLinks = [
-  { key: 'services', to: '/#services' },
+  { key: 'home', to: '/#home' },
   { key: 'about', to: '/#about' },
-  { key: 'skills', to: '/#skills' },
+  { key: 'parcours', to: '/#parcours' },
+  { key: 'services', to: '/#services' },
   { key: 'projects', to: '/#projects' },
-  { key: 'contact', to: '/#contact' },
+  { key: 'skills', to: '/#skills' },
+  { key: 'process', to: '/#process' },
 ] as const;
 
 export default function Navbar() {
@@ -39,7 +41,7 @@ export default function Navbar() {
       className="fixed top-0 inset-x-0 z-50 px-4 pt-3 md:pt-4"
     >
       <div
-        className={`max-w-6xl mx-auto flex items-center justify-between px-5 md:px-6 rounded-2xl border transition-all duration-300 ${
+        className={`max-w-7xl mx-auto flex items-center justify-between px-5 md:px-7 rounded-2xl border transition-all duration-300 ${
           scrolled ? 'py-2.5 backdrop-blur-xl shadow-lg shadow-black/5' : 'py-3'
         }`}
         style={barStyle}
@@ -52,13 +54,13 @@ export default function Navbar() {
         </Link>
 
         {/* Liens desktop — police serif Fraunces */}
-        <div className="hidden md:flex items-center gap-7">
-          <ul className="flex items-center gap-7">
+        <div className="hidden lg:flex items-center gap-5">
+          <ul className="flex items-center gap-5">
             {navLinks.map(({ key, to }) => (
               <li key={key}>
                 <Link
                   to={to}
-                  className="font-display relative text-[16px] font-medium capitalize text-nav transition-colors group hover:text-accent"
+                  className="font-display relative text-[15px] font-medium capitalize text-nav transition-colors group hover:text-accent"
                 >
                   {t(`nav.${key}`)}
                   <span className="absolute left-0 -bottom-0.5 h-px w-0 bg-accent transition-all duration-300 group-hover:w-full" />
@@ -67,6 +69,13 @@ export default function Navbar() {
             ))}
           </ul>
 
+          <Link
+            to="/#contact"
+            className="whitespace-nowrap px-4 py-2 rounded-full text-[12px] font-semibold tracking-[0.08em] uppercase text-[#2a0e18] bg-gradient-to-br from-gold-1 to-gold-2 transition-transform hover:scale-[1.04]"
+          >
+            {t('nav.contact')}
+          </Link>
+
           <div className="flex items-center gap-2.5">
             <LangSwitch idSuffix="desktop" />
             <ThemeToggle />
@@ -74,7 +83,7 @@ export default function Navbar() {
         </div>
 
         {/* Mobile */}
-        <div className="md:hidden flex items-center gap-2.5">
+        <div className="lg:hidden flex items-center gap-2.5">
           <ThemeToggle />
           <button
             type="button"
@@ -95,7 +104,7 @@ export default function Navbar() {
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
-            className="md:hidden max-w-6xl mx-auto mt-2 rounded-2xl overflow-hidden border backdrop-blur-xl bg-[var(--mobile-menu-bg)] border-[var(--mobile-menu-border)]"
+            className="lg:hidden max-w-7xl mx-auto mt-2 rounded-2xl overflow-hidden border backdrop-blur-xl bg-[var(--mobile-menu-bg)] border-[var(--mobile-menu-border)]"
           >
             <div className="flex flex-col gap-1 px-5 py-4">
               {navLinks.map(({ key, to }) => (
@@ -108,6 +117,13 @@ export default function Navbar() {
                   {t(`nav.${key}`)}
                 </Link>
               ))}
+              <Link
+                to="/#contact"
+                className="mt-3 text-center px-5 py-3 rounded-full text-[13px] font-semibold tracking-[0.08em] uppercase text-[#2a0e18] bg-gradient-to-br from-gold-1 to-gold-2"
+                onClick={() => setMenuOpen(false)}
+              >
+                {t('nav.contact')}
+              </Link>
               <div className="pt-3">
                 <LangSwitch idSuffix="mobile" />
               </div>

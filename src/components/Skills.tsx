@@ -91,14 +91,14 @@ function CategoryCard({ category, index }: { category: Category; index: number }
         <div className="flex-1 h-px opacity-25" style={{ background: category.color }} />
       </div>
 
-      <div className="grid grid-cols-3 gap-3">
+      <div className="grid grid-cols-3 sm:grid-cols-6 gap-3">
         {category.skills.map(({ icon: Icon, label, color }, i) => (
           <motion.div
             key={label}
             initial={{ opacity: 0, scale: 0.85 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
-            transition={{ delay: index * 0.1 + i * 0.05, duration: 0.4 }}
+            transition={{ delay: index * 0.05 + i * 0.03, duration: 0.4 }}
             whileHover={{ scale: 1.06 }}
             className="flex flex-col items-center gap-2 p-3 rounded-xl cursor-default transition-all duration-300 bg-skill border border-skillline"
           >
@@ -131,13 +131,13 @@ export default function Skills() {
             <span className="eyebrow text-[11px] text-accent">{t('skills.eyebrow')}</span>
             <span className="h-px w-12 bg-gold opacity-50" />
           </div>
-          <h2 className="font-display font-medium text-[clamp(2rem,4.5vw,3.2rem)] text-heading">
+          <h2 className="font-display font-medium text-[clamp(1.5rem,3.2vw,2.3rem)] text-heading">
             {t('skills.title')} <span className="text-gold">{t('skills.highlight')}</span>
           </h2>
           <p className="mt-4 max-w-xl mx-auto leading-relaxed text-[16px] text-muted">{t('skills.description')}</p>
         </motion.div>
 
-        <div className="grid md:grid-cols-2 gap-12">
+        <div className="flex flex-col gap-10 max-w-4xl mx-auto">
           {categories.map((cat, i) => (
             <CategoryCard key={cat.label} category={cat} index={i} />
           ))}

@@ -11,6 +11,24 @@ export type ServiceItem = {
 
 export type ProcessStep = { step: string; title: string; description: string };
 
+export type ParcoursItem = {
+  key: string;
+  period: string;
+  type: string;
+  place: string;
+  role: string;
+  description: string;
+};
+
+export type TestimonialItem = {
+  key: string;
+  quote: string;
+  name: string;
+  role: string;
+  initials: string;
+  color: string;
+};
+
 export type FaqItem = { question: string; answer: string };
 
 export type LegalSection = { heading: string; body: string };

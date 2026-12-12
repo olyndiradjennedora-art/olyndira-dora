@@ -1,53 +1,34 @@
-import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 
-const langs = [
-  { code: 'fr', flag: '🇫🇷', label: 'Français' },
-  { code: 'en', flag: '🇬🇧', label: 'English' },
-] as const;
+const next: Record<string, { to: string; label: string; title: string }> = {
+  fr: { to: 'en', label: 'FR', title: 'Switch to English' },
+  en: { to: 'fr', label: 'EN', title: 'Passer en français' },
+};
 
 type LangSwitchProps = {
-  /** identifiant unique pour l'animation partagée (desktop vs mobile) */
+  /** conservé pour compatibilité d'appel (desktop / mobile) */
   idSuffix?: string;
 };
 
 /**
- * Sélecteur de langue par drapeaux (sans libellés FR/EN), indicateur rose coulissant.
+ * Sélecteur de langue minimal : un seul bouton affichant la langue active
+ * (FR ou EN, sans drapeau) et qui bascule vers l'autre langue au clic.
  */
-export default function LangSwitch({ idSuffix = 'desktop' }: LangSwitchProps) {
+export default function LangSwitch({ idSuffix }: LangSwitchProps) {
+  void idSuffix;
   const { i18n } = useTranslation();
-  const current = i18n.language?.slice(0, 2) || 'fr';
+  const current = i18n.language?.slice(0, 2) === 'en' ? 'en' : 'fr';
+  const m = next[current];
 
   return (
-    <div
-      className="relative inline-flex items-center gap-1 rounded-full p-1 bg-[var(--control-bg)] border border-[var(--control-border)]"
-      role="group"
-      aria-label="Language"
+    <button
+      type="button"
+      onClick={() => i18n.changeLanguage(m.to)}
+      aria-label={m.title}
+      title={m.title}
+      className="inline-flex items-center justify-center h-9 min-w-[44px] px-3 rounded-full text-[13px] font-semibold tracking-wide text-nav bg-[var(--control-bg)] border border-[var(--control-border)] transition-transform hover:scale-[1.04]"
     >
-      {langs.map(({ code, flag, label }) => {
-        const active = current === code;
-        return (
-          <button
-            key={code}
-            type="button"
-            onClick={() => i18n.changeLanguage(code)}
-            aria-pressed={active}
-            aria-label={label}
-            title={label}
-            className="relative w-9 h-8 flex items-center justify-center rounded-full text-[15px] leading-none transition-all"
-            style={{ opacity: active ? 1 : 0.55, filter: active ? 'none' : 'grayscale(0.4)' }}
-          >
-            {active && (
-              <motion.span
-                layoutId={`lang-pill-${idSuffix}`}
-                transition={{ type: 'spring', stiffness: 400, damping: 32 }}
-                className="absolute inset-0 rounded-full bg-[var(--control-active-bg)]/15 ring-1 ring-[var(--control-active-bg)]"
-              />
-            )}
-            <span className="relative z-10">{flag}</span>
-          </button>
-        );
-      })}
-    </div>
+      {m.label}
+    </button>
   );
 }

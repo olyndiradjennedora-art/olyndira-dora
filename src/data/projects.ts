@@ -1,7 +1,6 @@
-import munasphereScreenshot from '../assets/munasphere-screenshot.png';
-import lyndiraScreenshot from '../assets/lyndira-screenshot.png';
 import eliaaraScreenshot from '../assets/eliaara-screenshot.png';
 import sknScreenshot from '../assets/skn-screenshot.png';
+import portfolioScreenshot from '../assets/portfolio-screenshot.png';
 
 /**
  * Source unique des projets.
@@ -23,24 +22,6 @@ export type ProjectMeta = {
 
 export const projects: ProjectMeta[] = [
   {
-    slug: 'munasphere',
-    screenshot: munasphereScreenshot,
-    initials: 'MU',
-    color: '#C9A24B',
-    liveUrl: 'https://munaspher.vercel.app/',
-    year: '2024',
-    tech: ['React', 'Tailwind CSS', 'Vite', 'Framer Motion', 'Vercel'],
-  },
-  {
-    slug: 'lyndira',
-    screenshot: lyndiraScreenshot,
-    initials: 'LY',
-    color: '#B07E2F',
-    liveUrl: 'https://lyndira-fashion.vercel.app/',
-    year: '2026',
-    tech: ['React', 'Tailwind CSS', 'E-commerce', 'Framer Motion', 'Vercel'],
-  },
-  {
     slug: 'eliaara',
     screenshot: eliaaraScreenshot,
     initials: 'EL',
@@ -56,7 +37,16 @@ export const projects: ProjectMeta[] = [
     color: '#E85D20',
     liveUrl: 'https://skn-valid-ship.vercel.app/',
     year: '2026',
-    tech: ['React', 'Tailwind CSS', 'Vite', 'Framer Motion', 'Vercel'],
+    tech: ['Astro', 'TypeScript', 'Bun', 'Tailwind CSS', 'Vercel'],
+  },
+  {
+    slug: 'portfolio',
+    screenshot: portfolioScreenshot,
+    initials: 'OD',
+    color: '#D81B60',
+    liveUrl: 'https://olyndira-dora.vercel.app/',
+    year: '2026',
+    tech: ['React', 'TypeScript', 'Tailwind CSS', 'Framer Motion', 'i18next', 'Vercel'],
   },
 ];
 

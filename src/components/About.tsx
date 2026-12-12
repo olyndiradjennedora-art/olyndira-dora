@@ -2,7 +2,6 @@ import { motion, useInView } from 'framer-motion';
 import { useRef } from 'react';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Check } from 'lucide-react';
 
 function FadeUp({ children, delay = 0 }: { children: ReactNode; delay?: number }) {
   const ref = useRef(null);
@@ -21,8 +20,6 @@ function FadeUp({ children, delay = 0 }: { children: ReactNode; delay?: number }
 
 export default function About() {
   const { t } = useTranslation();
-  const pills = t('about.pills', { returnObjects: true }) as string[];
-  const formations = t('about.formations', { returnObjects: true }) as string[];
 
   return (
     <section id="about" className="py-24 md:py-32 bg-cream">
@@ -40,7 +37,7 @@ export default function About() {
           <div className="space-y-6">
             <FadeUp delay={0.2}>
               <p className="eyebrow text-[11px] mb-2 text-accent">{t('about.intro')}</p>
-              <h2 className="font-display font-medium leading-tight text-[clamp(2rem,4vw,3rem)] text-heading">
+              <h2 className="font-display font-medium leading-tight text-[clamp(1.5rem,3.2vw,2.3rem)] text-heading">
                 {t('about.heading')}
                 <span className="text-gold">{t('about.highlight')}</span>
               </h2>
@@ -51,32 +48,6 @@ export default function About() {
                 <p className="text-[16px] leading-[1.8] text-body">{t(`about.${p}`)}</p>
               </FadeUp>
             ))}
-
-            <FadeUp delay={0.55}>
-              <div className="pt-2">
-                <h3 className="eyebrow text-[11px] mb-4 text-accent">{t('about.formationsTitle')}</h3>
-                <ul className="space-y-3">
-                  {formations.map((f) => (
-                    <li key={f} className="flex items-start gap-3">
-                      <span className="shrink-0 mt-0.5 flex items-center justify-center w-5 h-5 rounded-full text-[#2a0e18] bg-gradient-to-br from-gold-1 to-gold-2">
-                        <Check size={12} strokeWidth={3} />
-                      </span>
-                      <span className="text-[15px] leading-[1.6] text-body">{f}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </FadeUp>
-
-            <FadeUp delay={0.7}>
-              <div className="flex flex-wrap gap-3 pt-2">
-                {pills.map((pill) => (
-                  <span key={pill} className="px-4 py-2 rounded-full text-xs font-medium tracking-wide bg-skill border border-cardline text-body">
-                    {pill}
-                  </span>
-                ))}
-              </div>
-            </FadeUp>
           </div>
         </div>
       </div>

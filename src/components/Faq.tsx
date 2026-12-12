@@ -26,7 +26,7 @@ export default function Faq() {
             <span className="eyebrow text-[11px] text-accent">{t('faq.eyebrow')}</span>
             <span className="h-px w-12 bg-gold opacity-50" />
           </div>
-          <h2 className="font-display font-medium text-[clamp(1.8rem,4vw,2.8rem)] text-heading">
+          <h2 className="font-display font-medium text-[clamp(1.5rem,3.2vw,2.3rem)] text-heading">
             {t('faq.title')} <span className="text-gold">{t('faq.highlight')}</span>
           </h2>
         </motion.div>
